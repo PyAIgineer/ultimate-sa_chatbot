@@ -7,6 +7,7 @@ import asyncio
 import uuid
 from datetime import datetime
 from pathlib import Path
+from PIL import Image
 
 # Import backend modules
 from llm_interface import financial_consultant
@@ -25,9 +26,15 @@ from styles import (
 
 
 # ============= PAGE CONFIGURATION =============
+# st.set_page_config(
+#     page_title="Karim Al-Hassan - ERP Consultant | Ultimate Solutions",
+#     page_icon="🤝",
+#     layout="wide",
+#     initial_sidebar_state="expanded"
+# )
 st.set_page_config(
-    page_title="Karim Al-Hassan - ERP Consultant | Ultimate Solutions",
-    page_icon="🤝",
+    page_title="Nora - ERP Consultant | Ultimate Solutions",
+    page_icon=Image.open("assets/page_icon.png"),
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -64,6 +71,12 @@ def initialize_session_state():
     # Pending message handling
     if 'pending_message' not in st.session_state:
         st.session_state.pending_message = None
+
+    if 'persona_selected' not in st.session_state:
+        st.session_state.persona_selected = False
+    
+    if 'active_persona' not in st.session_state:
+        st.session_state.active_persona = None
 
 
 # ============= BACKEND INITIALIZATION =============
@@ -213,15 +226,65 @@ def render_sidebar():
                     st.warning("Not enough conversation to summarize yet.")
 
 
+# FUNCTION FOR SELECTION CARDS
+def render_persona_selection():
+    """Render persona selection cards"""
+    st.markdown("<div style='margin: 2rem 0;'></div>", unsafe_allow_html=True)
+    
+    col1, col2 = st.columns(2, gap="large")
+    
+    with col1:
+        if st.button(
+            "I'm New Here\n\nExplore ERP solutions for my business",
+            key="btn_new",
+            use_container_width=True,
+            type="secondary"
+        ):
+            st.session_state.persona_selected = True
+            st.session_state.active_persona = 'Nora'
+            financial_consultant.set_persona('Nora')
+            st.rerun()
+    
+    with col2:
+        if st.button(
+            "Existing Customer\n\nGet help with my current system",
+            key="btn_existing",
+            use_container_width=True,
+            type="secondary"
+        ):
+            st.session_state.persona_selected = True
+            st.session_state.active_persona = 'layla'
+            financial_consultant.set_persona('layla')
+            st.rerun()
+
+# MODIFY render_welcome_message()
 def render_welcome_message():
     """Render compact centered welcome message"""
-    st.markdown("""
-    <div class='welcome-compact'>
-        <h2>🤝 Welcome to Ultimate Solutions</h2>
-        <p>
-        I'm <b>Karim Al-Hassan</b>, your ERP consultant with 15 years of experience across the GCC region. 
+    import base64
+    
+    try:
+        with open("assets/page_icon.png", "rb") as f:
+            img_data = base64.b64encode(f.read()).decode()
+        img_tag = f'<img src="data:image/png;base64,{img_data}" style="width: 100px; height: 40px; vertical-align: middle; margin-right: 8px;">'
+    except:
+        img_tag = "🤝"
+    
+    # CHANGE THIS SECTION
+    if st.session_state.active_persona == 'layla':
+        welcome_text = """
+        I'm <b>Layla</b>, your Business Developement Manager. 
+        I'm here to help you get the most from your Ultimate Solutions ERP system.
+        """
+    else:
+        welcome_text = """
+        I'm <b>Nora</b>, your ERP consultant with 15 years of experience across the GCC region. 
         Tell me about your business needs, and I'll guide you to the perfect financial management solution.
-        </p>
+        """
+    
+    st.markdown(f"""
+    <div class='welcome-compact'>
+        <h2>{img_tag} Welcome to Ultimate Solutions</h2>
+        <p>{welcome_text}</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -269,10 +332,8 @@ def main():
     
     # Initialize session state
     initialize_session_state()
-    
     # Apply CSS
     st.markdown(get_main_css(), unsafe_allow_html=True)
-    
     # Render sidebar
     render_sidebar()
     
@@ -297,32 +358,34 @@ def main():
     
     # Main chat area - different layout based on conversation state
     if len(st.session_state.messages) == 0:
-        # Initial state - centered welcome and input
-        st.markdown("<div class='centered-container'>", unsafe_allow_html=True)
-        render_welcome_message()
-        st.markdown("</div>", unsafe_allow_html=True)
-        
-        # Input centered below welcome
-        render_input_area()
-        
+        # Show selection cards if persona not selected
+        if not st.session_state.persona_selected:
+            st.markdown("""
+            <div style='text-align: center; margin-bottom: 2rem;'>
+                <h2 style='color: #1E3A8A; margin-bottom: 0.5rem;'>How can I help you today?</h2>
+                <p style='color: #6B7280;'>Choose one to get started</p>
+            </div>
+            """, unsafe_allow_html=True)
+            render_persona_selection()
+        else:
+            # Show welcome message after selection
+            render_welcome_message()
+            st.markdown("</div>", unsafe_allow_html=True)
+            render_input_area()
     else:
-        # Conversation started - full chat area like ChatGPT/Claude
+        # Existing chat rendering
         chat_container = st.container()
-        
         with chat_container:
-            # Render chat messages
             render_chat_messages()
-            
-            # Show loading indicator
             if st.session_state.is_loading:
+                persona_name = "Layla" if st.session_state.active_persona == 'layla' else "Nora"
                 st.markdown(f"""
                 <div style='padding: 0.5rem; text-align: center;'>
-                    <span style='color: {COLORS['text_secondary']};'>Karim is thinking...</span>
+                    <span style='color: {COLORS['text_secondary']};'>{persona_name} is thinking...</span>
                     {get_loading_html()}
                 </div>
                 """, unsafe_allow_html=True)
         
-        # Input at bottom
         st.markdown("<div style='margin-top: 1rem;'></div>", unsafe_allow_html=True)
         render_input_area()
 

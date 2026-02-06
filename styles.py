@@ -126,7 +126,7 @@ def get_main_css():
     }}
     
     /* ========== CHAT CONTAINER ========== */
-.chat-container {{
+    .chat-container {{
     background: white;
     border-radius: 8px;
     padding: 1.5rem;
@@ -391,7 +391,55 @@ def get_main_css():
             transform: scale(1);
         }}
     }}
+
+    /* ========== PERSONA SELECTION CARDS ========== */
+    .stButton > button[kind="secondary"] {{
+        background: white;
+        color: {COLORS['text_primary']};
+        border: 2px solid {COLORS['border']};
+        border-radius: 12px;
+        padding: 2rem 1.5rem;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s;
+        cursor: pointer;
+        height: 140px;
+        white-space: pre-line;
+        line-height: 1.6;
+    }}
     
+    .stButton > button[kind="secondary"]:hover {{
+        background: {COLORS['primary']};
+        color: white;
+        border-color: {COLORS['primary']};
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(30, 58, 138, 0.2);
+    }}
+    
+    /* ========== SIDEBAR BUTTONS - OVERRIDE PERSONA STYLES ========== */
+    section[data-testid="stSidebar"] .stButton > button {{
+        background: rgba(255, 255, 255, 0.1) !important;
+        color: white !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        border-radius: 8px !important;
+        padding: 0.5rem 1rem !important;
+        font-weight: 500 !important;
+        font-size: 0.9rem !important;
+        height: auto !important;
+        white-space: normal !important;
+        line-height: 1.4 !important;
+        margin-bottom: 0.5rem !important;
+    }}
+    
+    section[data-testid="stSidebar"] .stButton > button:hover {{
+        background: rgba(255, 255, 255, 0.2) !important;
+        border-color: rgba(255, 255, 255, 0.3) !important;
+        transform: translateY(-2px) !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+    }}
+
+/* Remove the [kind="secondary"] selector - simpler approach */
+
     /* ========== RESPONSIVE DESIGN ========== */
     @media (max-width: 768px) {{
         .message-content {{
@@ -431,7 +479,7 @@ def get_header_html():
     """Returns HTML for app header"""
     return f"""
     <div class="app-header">
-        <h1>🤝 Karim Al-Hassan - ERP Solutions Consultant</h1>
+        <h1> Nora - ERP Solutions Consultant</h1>
         <p>Ultimate Solutions | Serving businesses across the GCC since 2007</p>
     </div>
     """
@@ -439,7 +487,7 @@ def get_header_html():
 
 def get_message_html(role: str, content: str):
     """Returns HTML for a chat message"""
-    role_label = "You" if role == "user" else "Karim Al-Hassan"
+    role_label = "You" if role == "user" else "Nora-Hassan"
     message_class = "user-message" if role == "user" else "ai-message"
     
     return f"""
