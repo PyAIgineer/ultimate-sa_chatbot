@@ -1,0 +1,24 @@
+# FastAPI
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+pydantic==2.5.3
+python-multipart==0.0.9
+
+# LangChain
+langchain
+langchain-openai==0.1.0
+langchain-groq==0.1.0
+
+# Core
+python-dotenv==1.0.1
+
+# Voice & Translation
+gtts==2.5.3
+langdetect==1.0.9
+deep-translator==1.11.4
+
+# Async
+nest-asyncio==1.6.0
+aiofiles==24.1.0
+
+str

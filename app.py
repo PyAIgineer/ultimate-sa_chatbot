@@ -10,8 +10,8 @@ from pathlib import Path
 from PIL import Image
 
 # Import backend modules
-from llm_interface import financial_consultant
-from voice_manager import voice_manager
+from src.llm_interface import financial_consultant
+from src.voice_manager import voice_manager
 
 # Import styles
 from styles import (

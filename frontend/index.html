@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Solutions - Admin Dashboard</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons (RemixIcon) -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- AmCharts -->
+    <script src="https://cdn.amcharts.com/lib/4/core.js"></script>
+    <script src="https://cdn.amcharts.com/lib/4/charts.js"></script>
+    <script src="https://cdn.amcharts.com/lib/4/themes/animated.js"></script>
+    <!-- Stock Chart Script -->
+    <script src="https://cdn.amcharts.com/lib/4/themes/dark.js"></script>
+    <script src="https://www.amcharts.com/lib/4/stock.js"></script>
+
+    <!-- Chat Integration -->
+    <script src="js/chat_backend.js"></script>
+    <script src="js/audio_player.js"></script>
+    <script src="js/chat_ui.js"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <span>US</span>
+                </div>
+                <h2>ULTIMATE<br><span class="subtitle">SOLUTIONS</span></h2>
+                <button class="collapse-btn"><i class="ri-arrow-left-s-line"></i></button>
+            </div>
+
+            <!-- Sidebar Menu Wrapper -->
+            <div class="sidebar-menu-wrapper">
+                <div class="menu-section">
+                    <h3>MAIN</h3>
+                    <ul>
+                        <li class="active">
+                            <a href="#"><i class="ri-dashboard-fill"></i> <span>Dashboard</span></a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="ri-calculator-fill"></i> <span>Accounting</span> <i
+                                    class="ri-arrow-right-s-line chevron"></i></a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="ri-shopping-cart-fill"></i> <span>Purchasing</span> <i
+                                    class="ri-arrow-right-s-line chevron"></i></a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="ri-funds-box-fill"></i> <span>Sales</span> <i
+                                    class="ri-arrow-right-s-line chevron"></i></a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="ri-folder-shield-2-fill"></i> <span>POS</span> <i
+                                    class="ri-arrow-right-s-line chevron"></i></a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="ri-archive-fill"></i> <span>Inventory</span> <i
+                                    class="ri-arrow-right-s-line chevron"></i></a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="ri-settings-4-fill"></i> <span>Manufacturing</span> <i
+                                    class="ri-arrow-right-s-line chevron"></i></a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="ri-truck-fill"></i> <span>Logistics</span> <i
+                                    class="ri-arrow-right-s-line chevron"></i></a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="ri-user-3-fill"></i> <span>Human Resources</span> <i
+                                    class="ri-arrow-right-s-line chevron"></i></a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="ri-contacts-book-2-fill"></i> <span>Contacts</span> <i
+                                    class="ri-arrow-right-s-line chevron"></i></a>
+                        </li>
+                        <li>
+                            <a href="#"><i class="ri-file-chart-fill"></i> <span>Reporting</span> <i
+                                    class="ri-arrow-right-s-line chevron"></i></a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="menu-section bottom-section">
+                    <h3>OTHER</h3>
+                    <ul>
+                        <li><a href="#"><i class="ri-settings-line"></i> <span>Settings</span></a></li>
+                        <li><a href="#"><i class="ri-customer-service-2-line"></i> <span>Support</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Jagruti+Solao&background=random" alt="User" class="avatar">
+                <div class="user-info">
+                    <h4>Jagruti Solao</h4>
+                    <p>jagruti@ultimate-sa.com</p>
+                </div>
+                <i class="ri-logout-box-r-line logout-icon"></i>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="welcome-text">
+                    <h1>Jagruti Solao</h1>
+                    <p>Welcome back to Ultimate Solutions 👋</p>
+                </div>
+
+                <div class="header-actions">
+                    <button id="theme-toggle" class="icon-btn">
+                        <i class="ri-sun-line light-icon"></i>
+                        <i class="ri-moon-line dark-icon"></i>
+                    </button>
+                    <button class="icon-btn"><i class="ri-search-line"></i></button>
+                    <button class="icon-btn"><i class="ri-notification-3-line"></i></button>
+                </div>
+            </header>
+
+            <!-- Dashboard Grid -->
+            <div class="dashboard-grid">
+
+                <!-- Summary Cards -->
+                <div class="summary-cards">
+                    <!-- Cards will be populated here -->
+                    <div class="card summary-card">
+                        <div class="card-header">
+                            <span>Profit and Loss</span>
+                            <i class="ri-more-2-fill"></i>
+                        </div>
+                        <div class="card-value">SAR 2,109.70</div>
+                        <div class="card-footer">
+                            <span class="subtext">vs last month 4,000</span>
+                            <span class="badge positive"><i class="ri-arrow-up-line"></i> 43.05%</span>
+                        </div>
+                    </div>
+
+                    <div class="card summary-card">
+                        <div class="card-header">
+                            <span>Total Gross Profit</span>
+                            <i class="ri-more-2-fill"></i>
+                        </div>
+                        <div class="card-value">SAR 1,477.56</div>
+                        <div class="card-footer">
+                            <span class="subtext">vs last month 1,032</span>
+                            <span class="badge positive"><i class="ri-arrow-up-line"></i> 78.18%</span>
+                        </div>
+                    </div>
+
+                    <div class="card summary-card">
+                        <div class="card-header">
+                            <span>Total Sales</span>
+                            <i class="ri-more-2-fill"></i>
+                        </div>
+                        <div class="card-value">SAR 2,380.00</div>
+                        <div class="card-footer">
+                            <span class="subtext">vs last month 7,000</span>
+                            <span class="badge positive"><i class="ri-arrow-up-line"></i> 89.18%</span>
+                        </div>
+                    </div>
+
+                    <div class="card summary-card">
+                        <div class="card-header">
+                            <span>Gross Profit Margin</span>
+                            <i class="ri-more-2-fill"></i>
+                        </div>
+                        <div class="card-value">62.08%</div>
+                        <div class="card-footer">
+                            <span class="subtext">vs last month 26%</span>
+                            <span class="badge positive"><i class="ri-arrow-up-line"></i> 15%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-row">
+                    <!-- Donut Chart -->
+                    <div class="card donut-chart-card">
+                        <div class="card-header flex-between">
+                            <h3>Customer Ranking</h3>
+                            <select class="dropdown-select">
+                                <option>Last Week</option>
+                                <option>Last Month</option>
+                                <option>Last Year</option>
+                            </select>
+                        </div>
+                        <div class="chart-content" id="donut-chart-container">
+                            <!-- SVG Donut Chart will be injected here -->
+                        </div>
+                        <div class="chart-legend" id="donut-legend">
+                            <!-- Legend items -->
+                        </div>
+                    </div>
+
+                    <!-- Funnel Chart -->
+                    <div class="card funnel-chart-card">
+                        <div class="card-header flex-between">
+                            <h3>Customer Ranking</h3> <!-- Title matches image but context is likely Sales Funnel -->
+                            <select class="dropdown-select">
+                                <option>Last Week</option>
+                                <option>Last Month</option>
+                                <option>Last Year</option>
+                            </select>
+                        </div>
+                        <div class="funnel-container">
+                            <div class="funnel-stage stage-1">
+                                <h4>Inquiries</h4>
+                                <strong>32K</strong>
+                                <div class="funnel-shape"></div>
+                                <span class="percentage">100%</span>
+                            </div>
+                            <div class="funnel-stage stage-2">
+                                <h4>Quotations</h4>
+                                <strong>21K</strong>
+                                <div class="funnel-shape"></div>
+                                <span class="percentage">60%</span>
+                            </div>
+                            <div class="funnel-stage stage-3">
+                                <h4>Confirmed</h4>
+                                <strong>12K</strong>
+                                <div class="funnel-shape"></div>
+                                <span class="percentage">40%</span>
+                            </div>
+                            <div class="funnel-stage stage-4">
+                                <h4>Invoicing</h4>
+                                <strong>7.5K</strong>
+                                <div class="funnel-shape"></div>
+                                <span class="percentage">35%</span>
+                            </div>
+                            <div class="funnel-stage stage-5">
+                                <h4>Delivered</h4>
+                                <strong>6.5K</strong>
+                                <div class="funnel-shape"></div>
+                                <span class="percentage">30%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tables Row -->
+                <div class="bottom-lists-row">
+                    <!-- Top 5 Customers -->
+                    <div class="card list-card">
+                        <div class="card-header flex-between">
+                            <h3>Top 5 Customers</h3>
+                            <select class="dropdown-select">
+                                <option>Last Week</option>
+                                <option>Last Month</option>
+                                <option>Last Year</option>
+                            </select>
+                        </div>
+                        <ul class="progress-list" id="top-customers-list">
+                            <!-- JS populated -->
+                        </ul>
+                    </div>
+
+                    <!-- Top 5 Products -->
+                    <div class="card list-card">
+                        <div class="card-header flex-between">
+                            <h3>Top 5 Products</h3>
+                            <select class="dropdown-select">
+                                <option>Last Week</option>
+                                <option>Last Month</option>
+                                <option>Last Year</option>
+                            </select>
+                        </div>
+                        <ul class="progress-list" id="top-products-list">
+                            <!-- JS populated -->
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+            <!-- Footer -->
+            <footer class="footer">
+                <p class="copyright">&copy; 2026 Ultimate Solutions. All Rights Reserved.</p>
+                <div class="footer-icons">
+                    <button class="icon-btn footer-btn" id="stock-popup-btn"><i class="ri-stock-line"></i></button>
+                    <button class="icon-btn footer-btn" id="ai-popup-btn"><i class="ri-sparkling-fill"></i></button>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Stock Popup Modal -->
+    <div id="stock-popup" class="popup-overlay">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2>Stock</h2>
+                <button id="close-popup" class="close-icon"><i class="ri-close-fill"></i></button>
+            </div>
+            <div class="popup-body">
+                <div id="stock-chart-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chat Popup Modal -->
+    <div id="ai-popup" class="popup-overlay">
+        <div class="ai-popup-content">
+            <!-- Sidebar -->
+            <div class="ai-sidebar">
+                <div class="ai-sidebar-header">
+                    <h3>Chat History</h3>
+                </div>
+                <div class="ai-history-list">
+                    <div class="history-item">What can I ask you to do?</div>
+                    <div class="history-item">Which one of my projects...</div>
+                    <div class="history-item">What projects should I be...</div>
+                    <div class="history-item">What can I ask you to do?</div>
+                    <div class="history-item">Which one of my projects...</div>
+                    <div class="history-item">What projects should I be...</div>
+                    <div class="history-item">What can I ask you to do?</div>
+                    <div class="history-item">Which one of my projects...</div>
+                    <div class="history-item">What projects should I be...</div>
+                </div>
+            </div>
+
+            <!-- Main Chat Area -->
+            <div class="ai-main-area">
+                <div class="ai-header">
+                    <button class="new-chat-btn">New Chat</button>
+                    <button id="close-ai-popup" class="close-icon light-close"><i class="ri-close-fill"></i></button>
+                </div>
+
+                <div class="ai-center-content">
+                    <div class="ai-center-icon">
+                        <i class="ri-sparkling-fill"></i>
+                    </div>
+                    <h2>Ask our AI anything</h2>
+                </div>
+
+                <div class="ai-bottom-section">
+                    <div class="suggestions-label">Suggestions on what to ask Our AI</div>
+                    <div class="suggestions-row">
+                        <button class="suggestion-chip">What can I ask you to do?</button>
+                        <button class="suggestion-chip">Which one of my projects is performing the best?</button>
+                        <button class="suggestion-chip">What projects should I be concerned about right now?</button>
+                    </div>
+
+                    <!-- Chat Messages -->
+                    <div class="chat-messages">
+                        <!-- ME Message -->
+                        <div class="message-wrapper me">
+                            <div class="message-label">ME</div>
+                            <div class="message-bubble">
+                                What can I ask you to do?
+                            </div>
+                        </div>
+
+                        <!-- AI Message -->
+                        <div class="message-wrapper ai">
+                            <div class="message-label">OUR AI</div>
+                            <div class="message-bubble">
+                                <p style="margin-bottom: 8px;">Great question! You can ask for my help with the
+                                    following:</p>
+                                <ol style="padding-left: 20px; list-style-type: decimal; margin: 0;">
+                                    <li>Anything to do with your reports in our software e.g. What is the last report we
+                                        exported?</li>
+                                    <li>Anything to do with your organisation e.g. how many employees are using our
+                                        software?</li>
+                                    <li>Anything to do with the features we have in our software e.g how can I change
+                                        the colours of my report?</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-wrapper">
+                        <i class="ri-attachment-line attach-icon"></i>
+                        <input type="text" placeholder="Ask me anything..." class="chat-input-field">
+                        <button class="send-btn"><i class="ri-send-plane-fill"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Script -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>

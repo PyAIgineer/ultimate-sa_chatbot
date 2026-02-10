@@ -1,0 +1,1351 @@
+:root {
+    /* Font */
+    --font-main: 'Inter', sans-serif;
+
+    /* Light Theme (Default) - Values approx from image */
+    --bg-color: #f4f7fe;
+    --sidebar-bg: #ffffff;
+    --card-bg: #ffffff;
+    --text-primary: #2b3674;
+    --text-secondary: #a3aed0;
+    --accent-color: #48C2FF;
+    /* Royal Blue -> Sky Blue */
+    --border-color: #e0e5f2;
+    --divider-color: #f4f7fe;
+    --hover-bg: #f7f9fb;
+
+    /* Status Colors */
+    --success-bg: #05cd99;
+    /* Green badge */
+    --success-text: #ffffff;
+
+    /* Sidebar specific */
+    --sidebar-text: #707eae;
+    --sidebar-active-bg: #48C2FF;
+    --sidebar-active-text: #ffffff;
+
+    /* Shadow */
+    --card-shadow: 0px 18px 40px rgba(112, 144, 176, 0.12);
+
+    /* Gradients */
+    --brand-gradient: linear-gradient(135deg, #868CFF 0%, #48C2FF 100%);
+}
+
+[data-theme="dark"] {
+    /* Exact match attempt for reference dark mode */
+    --bg-color: #0b1437;
+    --sidebar-bg: #111c44;
+    --card-bg: #111c44;
+    --text-primary: #ffffff;
+    --text-secondary: #a3aed0;
+    --accent-color: #7551ff;
+    --border-color: rgba(255, 255, 255, 0.1);
+    /* Lighter border for dark mode */
+    --divider-color: rgba(255, 255, 255, 0.1);
+    --hover-bg: rgba(255, 255, 255, 0.05);
+    /* Subtle hover */
+
+    --card-shadow: none;
+
+    /* Specific override for badges in dark mode if needed */
+    --success-bg: #01B574;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-main);
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* --- Layout --- */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 290px;
+    background-color: var(--sidebar-bg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    overflow: hidden;
+    /* Changed from overflow-y: auto */
+    border-right: 1px solid transparent;
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+/* Scrollable Wrapper */
+.sidebar-menu-wrapper {
+    flex: 1;
+    overflow-y: auto;
+    /* Hide scrollbar for cleaner look */
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE 10+ */
+    padding-right: 5px;
+    /* Prevent content jumping */
+}
+
+.sidebar-menu-wrapper::-webkit-scrollbar {
+    display: none;
+    /* Chrome Safari */
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    /* Reduced slightly */
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--divider-color);
+    padding-left: 10px;
+    flex-shrink: 0;
+    /* Keep logo fixed */
+}
+
+.logo-icon {
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--text-primary);
+}
+
+.logo h2 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+.logo .subtitle {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+.collapse-btn {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.menu-section {
+    margin-bottom: 24px;
+}
+
+.menu-section h3 {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    padding-left: 12px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.menu-section ul li {
+    margin-bottom: 4px;
+}
+
+.menu-section ul li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    /* Slightly more rounded */
+    color: var(--sidebar-text);
+    font-weight: 500;
+    transition: all 0.2s;
+    font-size: 15px;
+}
+
+.menu-section ul li:hover a {
+    color: var(--text-primary);
+}
+
+.menu-section ul li.active a {
+    background-color: var(--sidebar-active-bg);
+    color: var(--sidebar-active-text);
+    box-shadow: 0px 10px 20px rgba(67, 24, 255, 0.2);
+}
+
+.menu-section ul li.active a i {
+    color: var(--sidebar-active-text);
+}
+
+.sidebar i {
+    font-size: 20px;
+}
+
+.chevron {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-left: auto;
+    opacity: 0.6;
+}
+
+.menu-section ul li a {
+    /* For chevron positioning */
+    display: flex;
+    justify-content: flex-start;
+}
+
+.bottom-section {
+    margin-top: auto;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 16px;
+    background-color: var(--hover-bg);
+    margin-top: 12px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-info h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2px;
+    color: var(--text-primary);
+}
+
+.user-info p {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.logout-icon {
+    margin-left: auto;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+
+/* Main Content */
+.main-content {
+    margin-left: 290px;
+    flex: 1;
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 3%;
+}
+
+/* Header */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 32px;
+    position: relative;
+    top: 0;
+    z-index: 90;
+    /* backdrop-filter: blur(10px); */
+    padding-top: 10px;
+}
+
+.welcome-text h1 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.welcome-text p {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.header-actions {
+    display: flex;
+    gap: 16px;
+    background: var(--card-bg);
+    /* Or transparent depending on exact look */
+    padding: 10px;
+    border-radius: 30px;
+    box-shadow: var(--card-shadow);
+    align-items: center;
+}
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+/* .icon-btn:hover {
+    background-color: var(--hover-bg);
+    color: var(--text-primary);
+} */
+
+/* Theme Toggle Icons */
+#theme-toggle .light-icon {
+    display: none;
+}
+
+#theme-toggle .dark-icon {
+    display: block;
+}
+
+[data-theme="dark"] #theme-toggle .light-icon {
+    display: block;
+}
+
+[data-theme="dark"] #theme-toggle .dark-icon {
+    display: none;
+}
+
+
+/* Dashboard Grid */
+.dashboard-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--card-shadow);
+    transition: background-color 0.3s;
+}
+
+/* Summary Card Styles */
+.summary-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.summary-card .card-header {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.summary-card .card-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.summary-card .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+.summary-card .subtext {
+    color: var(--text-secondary);
+}
+
+.badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.badge.positive {
+    color: var(--success-bg);
+    /* In dark mode this might need background, but design shows text color status mostly in dark mode too? 
+       Actually reference shows green pill bg */
+    background-color: rgba(5, 205, 153, 0.1);
+    /* light green bg */
+}
+
+/* Charts Row */
+.charts-row {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    /* 40% - 60% split roughly */
+    gap: 24px;
+}
+
+/* Bottom Lists Row */
+.bottom-lists-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+/* Card Header Tabs matching Customer Ranking image with gap */
+.card-header.flex-between {
+    padding-bottom: 12px;
+    /* The continuous gray line at bottom */
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 24px;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header.flex-between h3 {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 12px;
+    margin-bottom: -1px;
+    /* Align border with container border */
+    /* The Blue Thick Border */
+    /* border-bottom: 3px solid var(--accent-color); */
+    z-index: 2;
+    color: var(--text-primary);
+    font-size: 18px;
+    font-weight: 700;
+    /* Masking the gray border behind it to create gap */
+    background-color: var(--card-bg);
+    padding-right: 15px;
+    /* Space inside the blue border */
+    /* Extend mask to right to create gap */
+    box-shadow: 10px 0 0 var(--card-bg);
+}
+
+/* Remove previous pseudo-element logic */
+.card-header.flex-between h3::before {
+    display: none;
+}
+
+/* Dropdown Select Standard Styling */
+.dropdown-select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    border: 1px solid var(--border-color);
+    padding: 6px 32px 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    background-color: var(--card-bg);
+    cursor: pointer;
+    z-index: 2;
+    outline: none;
+    transition: all 0.2s;
+    font-family: var(--font-main);
+
+    /* Custom Arrow */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16' fill='%23a3aed0'%3E%3Cpath d='M12 16L6 10H18L12 16Z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 16px;
+}
+
+.dropdown-select:hover {
+    border-color: var(--accent-color);
+    background-color: var(--hover-bg);
+}
+
+.dropdown-select:focus {
+    border-color: var(--accent-color);
+}
+
+/* Funnel Chart */
+/* Funnel Chart */
+.funnel-container {
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    height: 320px;
+}
+
+.funnel-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+    /* Let justify-content handle it */
+    flex: 1;
+    height: 100%;
+}
+
+.funnel-stage h4 {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-bottom: 2px;
+    font-weight: 500;
+}
+
+.funnel-stage strong {
+    font-size: 18px;
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+/* Wrapper for header content to keep them grouped at top? 
+   Actually justify-content: space-between with 4 items (h4, strong, shape, percentage)
+   might spread h4 and strong apart. 
+   Better key: Group h4 and strong in a div in HTML? 
+   No, I can't change HTML easily right now without another tool call.
+   Let's use margins.
+   
+   Plan B:
+   .funnel-stage { justify-content: flex-start; gap: 4px; }
+   .funnel-shape { margin-top: auto; margin-bottom: auto; }
+   .percentage { margin-top: 0; } -> No, this doesn't guarantee bottom alignment if shape is small.
+   
+   Plan C:
+   Keep HTML structure.
+   .funnel-stage { display: flex; flex-direction: column; height: 100%; }
+   .funnel-shape { margin-top: auto; margin-bottom: auto; }
+   
+   If I use auto margins on shape, and no auto margin on percent?
+   It centers shape between 'strong' and 'percentage'.
+   References shows 'percentage' at the very bottom.
+   So 'percentage' needs { margin-top: auto }?
+   If both have auto...
+   
+   Let's try:
+   .funnel-stage { ... }
+   .funnel-stage .percentage { margin-top: auto; } (Pushes percent to bottom)
+   .funnel-shape { margin-top: auto; margin-bottom: 20px; } (Centers shape in remaining top space?)
+   
+   Simpler:
+   .funnel-stage { justify-content: space-between; }
+   And in HTML wrap the header texts?
+   I'll assume I can't change HTML in THIS step.
+   
+   CSS Only solution for grouping:
+   display: flex; flex-direction: column;
+   h4 { margin-bottom: 0; }
+   strong { margin-bottom: auto; } -> Pushes everything else down? No.
+   
+   Let's go with:
+   .funnel-stage { ... justify-content: flex-start; ... }
+   .funnel-shape { margin-top: auto; margin-bottom: auto; }
+   .percentage { margin-bottom: 0; }
+   
+   Wait, if I use `margin-top: auto` on `.percentage`, it goes to bottom.
+   Then space between `strong` and `.percentage` is free.
+   If I put `.funnel-shape` in there with `margin: auto`, it divides the space.
+   
+   Let's try that.
+*/
+
+.funnel-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    height: 100%;
+}
+
+.funnel-shape {
+    width: 80%;
+    border-radius: 4px;
+    transition: all 0.3s;
+    /* Default gradient */
+    background: linear-gradient(180deg, #48C2FF 0%, #B6E6FF 100%);
+    opacity: 0.9;
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.funnel-stage span.percentage {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-weight: 500;
+    margin-top: auto;
+    /* Pushes to bottom IF shape didn't take all space? */
+    /* 
+       Actually: 
+       [h4]
+       [strong]
+       [margin-auto -> pushes down]
+       [shape]
+       [margin-auto -> pushes up]
+       [percentage]
+       
+       If shape has margin-top: auto AND margin-bottom: auto... it centers in available space.
+       If percentage has margin-top: 0.... it sits under shape. 
+       This drifts the percentage up/down based on shape size.
+       Reference: Percentages are ALIGNED at bottom.
+       
+       So Percentage MUST be at bottom.
+       .percentage { margin-top: auto; } is BAD if shape is also auto.
+       
+       Correct way:
+       .funnel-stage { position: relative; padding-bottom: 20px; }
+       .percentage { position: absolute; bottom: 0; }
+       .funnel-shape { margin-top: auto; margin-bottom: auto; }
+       
+       This guarantees percentage is at absolute bottom.
+       And Shape (flex item) floats in the middle of the rest?
+    */
+    position: absolute;
+    bottom: 0;
+}
+
+.funnel-stage {
+    position: relative;
+    padding-bottom: 30px;
+    /* Space for absolute percentage */
+}
+
+/* Specific heights and shapes for funnel effect */
+/* We simulate perspective by reducing height and using clip-path if needed */
+.stage-1 .funnel-shape {
+    height: 140px;
+    background: linear-gradient(180deg, #48C2FF 0%, #48C2FF 100%);
+    clip-path: polygon(0 0, 100% 10%, 100% 90%, 0 100%);
+}
+
+.stage-2 .funnel-shape {
+    height: 120px;
+    background: linear-gradient(180deg, #60CFFF 0%, #60CFFF 100%);
+    clip-path: polygon(0 5%, 100% 15%, 100% 85%, 0 95%);
+}
+
+.stage-3 .funnel-shape {
+    height: 100px;
+    background: linear-gradient(180deg, #8EDAFF 0%, #8EDAFF 100%);
+    clip-path: polygon(0 10%, 100% 20%, 100% 80%, 0 90%);
+}
+
+.stage-4 .funnel-shape {
+    height: 80px;
+    background: linear-gradient(180deg, #B6E6FF 0%, #B6E6FF 100%);
+    clip-path: polygon(0 15%, 100% 25%, 100% 75%, 0 85%);
+}
+
+.stage-5 .funnel-shape {
+    height: 60px;
+    background: linear-gradient(180deg, #D6F1FF 0%, #D6F1FF 100%);
+    clip-path: polygon(0 20%, 100% 30%, 100% 70%, 0 80%);
+}
+
+/* Donut Chart */
+.chart-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+    /* Increased height for callouts */
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.donut-center-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background: var(--card-bg);
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+    z-index: 10;
+}
+
+.donut-center-text h2 {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.chart-label {
+    fill: var(--text-secondary);
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.chart-line {
+    stroke: var(--text-secondary);
+    stroke-width: 1;
+    fill: none;
+    opacity: 0.5;
+}
+
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+/* Modern List Item Layout matching reference */
+.list-item-modern {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.rank-col {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-primary);
+    min-width: 20px;
+}
+
+.name-col {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-primary);
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.value-bar-container {
+    flex: 1.5;
+    /* Give it more space */
+    position: relative;
+    /* This container determines the '100% width' potential */
+    max-width: 60%;
+    margin-left: auto;
+    /* Push to right */
+}
+
+.percentage-bar {
+    height: 32px;
+    border-radius: 16px;
+    /* Rounded pill shape */
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    /* Align content to right */
+    padding-right: 4px;
+    /* Space for icon */
+    position: relative;
+    overflow: hidden;
+    min-width: 130px;
+    /* Ensure text fits */
+    /* Light Blue Gradient Background with transparency */
+    transition: width 0.3s ease;
+}
+
+/* Diagonal Stripes Pattern */
+.percentage-bar::before {
+    content: "";
+    /* Stripe texture */
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(45deg,
+            rgba(255, 255, 255, 0.4),
+            rgba(255, 255, 255, 0.4) 10px,
+            transparent 10px,
+            transparent 20px);
+    z-index: 0;
+    opacity: 0.6;
+}
+
+.bar-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+    /* Above stripes */
+    padding-left: 12px;
+    height: 100%;
+}
+
+.bar-value {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-primary) !important;
+    /* Or variable specific color */
+    white-space: nowrap;
+}
+
+.bar-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Sidebar Collapse State --- */
+.sidebar.collapsed {
+    width: 80px;
+}
+
+/* Hide text elements in collapsed state */
+.sidebar.collapsed .logo h2,
+.sidebar.collapsed .logo .subtitle,
+.sidebar.collapsed .menu-section h3,
+.sidebar.collapsed .menu-section span,
+.sidebar.collapsed .chevron:not(.collapse-btn i),
+.sidebar.collapsed .user-info,
+.sidebar.collapsed .logout-icon {
+    display: none;
+}
+
+/* Center alignments for icons */
+.sidebar.collapsed .logo {
+    justify-content: center;
+    padding-left: 0;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.sidebar.collapsed .collapse-btn {
+    margin-left: 0;
+}
+
+.sidebar.collapsed .collapse-btn i {
+    transform: rotate(180deg);
+    display: block;
+}
+
+.sidebar.collapsed .menu-section ul li a {
+    justify-content: center;
+    padding: 12px;
+}
+
+/* Ensure icons have no margin if they had any, though flex gap handles it usually, but if gap is on parent? */
+/* .menu-section ul li a has gap: 12px. In collapsed, span is hidden. So only icon remains. Flex centers it. code is fine. */
+
+.sidebar.collapsed .user-profile {
+    justify-content: center;
+    padding: 12px 0;
+}
+
+.sidebar.collapsed .avatar {
+    width: 32px;
+    height: 32px;
+}
+
+/* Adjust Main Content when Sidebar is Collapsed */
+.main-content.expanded {
+    margin-left: 80px;
+}
+
+/* --- Fixed Footer --- */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 290px;
+    right: 0;
+    padding: 5px 32px;
+    background-color: var(--bg-color);
+    /* Match background */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 80;
+    transition: left 0.3s ease;
+    border-top: 1px solid var(--border-color);
+    /* Separator */
+}
+
+.copyright {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.footer-icons {
+    display: flex;
+    gap: 16px;
+    position: relative;
+    bottom: 25px;
+}
+
+.footer-btn {
+    width: 40px;
+    height: 40px;
+    background: var(--sidebar-active-bg);
+    box-shadow: var(--card-shadow);
+    color: var(--card-bg);
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+/* 
+.footer-btn:hover {
+    color: var(--text-primary);
+    background-color: var(--hover-bg);
+} */
+
+.footer-btn i {
+    font-size: 18px;
+}
+
+/* Adjust Footer when Sidebar is Collapsed */
+.main-content.expanded~.footer,
+/* Not a sibling if footer inside main-content */
+/* --- Stock Popup Modal --- */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    /* Hidden by default */
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    backdrop-filter: blur(2px);
+}
+
+.popup-overlay.active {
+    display: flex;
+}
+
+.popup-content {
+    width: 65%;
+    max-width: 100%;
+    height: 80vh;
+    /* Fixed height for chart */
+    background: #000000;
+    /* Dark background as in image */
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+    margin-left: 25%;
+}
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: #111c44;
+    /* Slightly lighter header? Or black */
+    /* Image shows black like content */
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.popup-header h2 {
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.close-icon {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.close-icon:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.popup-body {
+    flex: 1;
+    padding: 20px;
+    position: relative;
+    background: #000000;
+}
+
+#stock-chart-container {
+    width: 100%;
+    height: 100%;
+}
+
+/* --- AI Chat Popup Styles --- */
+.ai-popup-content {
+    width: 65%;
+    max-width: 100%;
+    height: 85vh;
+    background: white;
+    border-radius: 20px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    margin-left: 25%;
+}
+
+/* AI Sidebar */
+.ai-sidebar {
+    width: 250px;
+    background-color: #f8fafc;
+    /* Light gray */
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #eef2f6;
+    padding: 20px;
+}
+
+.ai-sidebar-header h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 20px;
+}
+
+.ai-history-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.history-item {
+    font-size: 13px;
+    color: #64748b;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background 0.2s;
+}
+
+.history-item:hover {
+    background-color: #e2e8f0;
+    color: #334155;
+}
+
+/* AI Main Area */
+.ai-main-area {
+    flex: 1;
+    background: linear-gradient(135deg, #e3efff 0%, #ffffff 50%, #dcfce7 100%);
+    /* Tweak for match: Looks like light blue to white gradient */
+    background: radial-gradient(circle at center, #ffffff 0%, #dbeafe 100%);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 24px;
+}
+
+.ai-header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+}
+
+.new-chat-btn {
+    border: 1px solid #cbd5e1;
+    background: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.new-chat-btn:hover {
+    border-color: #94a3b8;
+    background: #f8fafc;
+}
+
+.light-close {
+    background: #334155;
+    /* Dark gray for close button */
+    color: white;
+}
+
+.light-close:hover {
+    background: #1e293b;
+}
+
+/* Center Content */
+.ai-center-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 40px;
+    /* Space for bottom section */
+}
+
+.ai-center-icon {
+    font-size: 32px;
+    color: #3b82f6;
+    /* Blue sparkle */
+}
+
+.ai-center-content h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #334155;
+    background: linear-gradient(90deg, #3b82f6, #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* Fallback */
+    color: #475569;
+}
+
+/* Bottom Section */
+.ai-bottom-section {
+    margin-top: auto;
+    width: 100%;
+    /* max-width: 800px; */
+    /* Constrain width */
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;  /* ADD THIS */
+    overflow: hidden;  /* ADD THIS */
+    min-height: 0;  /* ADD THIS */
+}
+
+.suggestions-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.suggestions-row {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scrollbar-width: none;
+}
+
+.suggestion-chip {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid white;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 12px;
+    color: #475569;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    transition: all 0.2s;
+    backdrop-filter: blur(4px);
+    flex-shrink: 0;
+}
+
+.suggestion-chip:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-2px);
+}
+
+.chat-input-wrapper {
+    background: white;
+    border-radius: 12px;
+    /* Or capsule shape */
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.attach-icon {
+    color: #94a3b8;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.chat-input-field {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: #334155;
+    background: transparent;
+}
+
+.send-btn {
+    border: none;
+    background: transparent;
+    color: #3b82f6;
+    /* Blue send icon */
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.send-btn:hover {
+    color: #2563eb;
+}
+
+/* Chat Messages Styles */
+.chat-messages {
+    /* display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin: 20px 0;
+    width: 100%; */
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: 0;  /* ADD THIS */
+}
+
+.message-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 75%;
+}
+
+.message-wrapper.me {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.message-wrapper.ai {
+    align-self: flex-start;
+    align-items: flex-start;
+}
+
+.message-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-left: 4px;
+}
+
+.message-wrapper.me .message-label {
+    margin-right: 4px;
+    margin-left: 0;
+}
+
+.message-bubble {
+    padding: 16px 20px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #334155;
+    position: relative;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+/* AI Bubble Style */
+.message-wrapper.ai .message-bubble {
+    background: rgba(200, 235, 250, 0.4);
+    /* Light cyan tint */
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(5px);
+    border-top-left-radius: 4px;
+    /* Slight distinct shape */
+}
+
+/* ME Bubble Style */
+.message-wrapper.me .message-bubble {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-top-right-radius: 4px;
+}
+
+.message-bubble ol li {
+    margin-bottom: 6px;
+}
+
+.message-bubble ol li:last-child {
+    margin-bottom: 0;
+}

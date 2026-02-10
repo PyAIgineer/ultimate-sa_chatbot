@@ -20,7 +20,9 @@ class VoiceManager:
     def __init__(self):
         """Initialize voice manager with gtts"""
         # Create audio output directory
-        self.audio_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "audio_output")
+        current_dir = os.path.dirname(os.path.abspath(__file__))
+        root_dir = os.path.dirname(current_dir)  # Go one level up to root
+        self.audio_dir = os.path.join(root_dir, "audio_output")
         os.makedirs(self.audio_dir, exist_ok=True)
         
         logger.info("VoiceManager initialized with Google TTS")

@@ -60,9 +60,11 @@ class LLMManager:
                 model_name=model_name,
                 temperature=temperature,
                 max_tokens=max_tokens,
-                top_p= top_p,
-                frequency_penalty= frequency_penalty,
-                presence_penalty= presence_penalty   
+                 model_kwargs={
+                    "top_p": top_p,
+                    "frequency_penalty": frequency_penalty,
+                    "presence_penalty": presence_penalty
+                }
             )
             logger.info(f"LLM initialized successfully with model: {model_name}")
             return self.llm
