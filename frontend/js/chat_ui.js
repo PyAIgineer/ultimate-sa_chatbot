@@ -118,60 +118,58 @@ class ChatUI {
                 <p style="color: #6B7280; margin-bottom: 2.5rem; font-size: 0.95rem;">Choose one to get started</p>
                 
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; width: 100%;">
-                    <button class="persona-card" data-persona="nora" style="
-                        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-                        border: none;
-                        border-radius: 16px;
-                        padding: 2.5rem 2rem;
-                        color: white;
-                        cursor: pointer;
-                        transition: all 0.3s ease;
-                        text-align: center;
-                        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
-                        position: relative;
-                        overflow: hidden;
-                    ">
-                        <div style="font-size: 3rem; margin-bottom: 1rem;">💼</div>
-                        <h3 style="margin-bottom: 0.75rem; font-size: 1.25rem; font-weight: 600; color: white;">I'm New Here</h3>
-                        <p style="font-size: 0.95rem; line-height: 1.5; color: rgba(255, 255, 255, 0.9); margin: 0;">Explore ERP solutions for my business</p>
-                    </button>
-                    
-                    <button class="persona-card" data-persona="layla" style="
-                        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-                        border: none;
-                        border-radius: 16px;
-                        padding: 2.5rem 2rem;
-                        color: white;
-                        cursor: pointer;
-                        transition: all 0.3s ease;
-                        text-align: center;
-                        box-shadow: 0 4px 15px rgba(240, 147, 251, 0.3);
-                        position: relative;
-                        overflow: hidden;
-                    ">
-                        <div style="font-size: 3rem; margin-bottom: 1rem;">🎯</div>
-                        <h3 style="margin-bottom: 0.75rem; font-size: 1.25rem; font-weight: 600; color: white;">Existing Customer</h3>
-                        <p style="font-size: 0.95rem; line-height: 1.5; color: rgba(255, 255, 255, 0.9); margin: 0;">Get help with my current system</p>
-                    </button>
-                </div>
+                <button class="persona-card" data-persona="nora" style="
+                    background: rgba(255, 255, 255, 0.7);
+                    border: 2px solid #e2e8f0;
+                    border-radius: 16px;
+                    padding: 2.5rem 2rem;
+                    color: #334155;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    text-align: center;
+                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+                    backdrop-filter: blur(10px);
+                ">
+                    <h3 style="margin-bottom: 0.75rem; font-size: 1.25rem; font-weight: 600; color: #1e293b;">I'm New Here</h3>
+                    <p style="font-size: 0.95rem; line-height: 1.5; color: #64748b; margin: 0;">Explore ERP solutions for my business</p>
+                </button>
+                
+                <button class="persona-card" data-persona="layla" style="
+                    background: rgba(255, 255, 255, 0.7);
+                    border: 2px solid #e2e8f0;
+                    border-radius: 16px;
+                    padding: 2.5rem 2rem;
+                    color: #334155;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    text-align: center;
+                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+                    backdrop-filter: blur(10px);
+                ">
+                    <h3 style="margin-bottom: 0.75rem; font-size: 1.25rem; font-weight: 600; color: #1e293b;">Existing Customer</h3>
+                    <p style="font-size: 0.95rem; line-height: 1.5; color: #64748b; margin: 0;">Get help with my current system</p>
+                </button>
+            </div>
             </div>
         `;
         
         // Add hover effects
         document.querySelectorAll('.persona-card').forEach(card => {
-            card.addEventListener('mouseenter', (e) => {
-                e.currentTarget.style.transform = 'translateY(-8px)';
-                e.currentTarget.style.boxShadow = '0 12px 30px rgba(102, 126, 234, 0.4)';
-            });
-            card.addEventListener('mouseleave', (e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = '0 4px 15px rgba(102, 126, 234, 0.3)';
-            });
-            card.addEventListener('click', (e) => {
-                const persona = e.currentTarget.dataset.persona;
-                this.selectPersona(persona);
-            });
+        card.addEventListener('mouseenter', (e) => {
+            e.currentTarget.style.transform = 'translateY(-4px)';
+            e.currentTarget.style.boxShadow = '0 8px 20px rgba(0, 0, 0, 0.1)';
+            e.currentTarget.style.background = 'rgba(255, 255, 255, 0.9)';
         });
+        card.addEventListener('mouseleave', (e) => {
+            e.currentTarget.style.transform = 'translateY(0)';
+            e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.05)';
+            e.currentTarget.style.background = 'rgba(255, 255, 255, 0.7)';
+        });
+        card.addEventListener('click', (e) => {
+            const persona = e.currentTarget.dataset.persona;
+            this.selectPersona(persona);
+        });
+    });
     }
 
     // Handle persona selection
